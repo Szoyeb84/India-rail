@@ -70,7 +70,7 @@ func _update_camera(_delta: float) -> void:
 			camera.position = Vector3(0.7, 3.1, tz - 8.6)
 			camera.look_at(Vector3(0.4, 2.2, tz - 80.0), Vector3.UP)
 		2: # trackside, train passes the camera
-			var side_z := -floor(distance / 400.0) * 400.0 - 120.0
+			var side_z: float = -floor(distance / 400.0) * 400.0 - 120.0
 			camera.position = Vector3(9.0, 2.2, side_z)
 			camera.look_at(Vector3(0, 2.0, tz), Vector3.UP)
 
@@ -202,7 +202,7 @@ func _build_scenery() -> void:
 		var z := -rng.randf_range(0.0, TRACK_LENGTH)
 		var w := rng.randf_range(5.0, 9.0)
 		var h := rng.randf_range(3.0, 5.5)
-		var wall := [Color(0.92, 0.85, 0.7), Color(0.85, 0.7, 0.55),
+		var wall: Color = [Color(0.92, 0.85, 0.7), Color(0.85, 0.7, 0.55),
 				Color(0.8, 0.82, 0.85), Color(0.9, 0.75, 0.6)][i % 4]
 		_box(self, Vector3(w, h, w), Vector3(x, h / 2.0, z), wall)
 		_box(self, Vector3(w + 0.6, 0.35, w + 0.6), Vector3(x, h + 0.18, z),
@@ -354,8 +354,8 @@ func _build_horn() -> void:
 	data.resize(frames * 2)
 	for i in range(frames):
 		var t := float(i) / 22050.0
-		var env := min(1.0, t * 12.0) * min(1.0, (1.0 - t) * 6.0)
-		var v := (sin(TAU * 370.0 * t) + sin(TAU * 466.0 * t)) * 0.32 * env
+		var env: float = min(1.0, t * 12.0) * min(1.0, (1.0 - t) * 6.0)
+		var v: float = (sin(TAU * 370.0 * t) + sin(TAU * 466.0 * t)) * 0.32 * env
 		var s := int(clamp(v, -1.0, 1.0) * 32767.0)
 		data.encode_s16(i * 2, s)
 	stream.data = data
