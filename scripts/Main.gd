@@ -58,8 +58,8 @@ func _process(delta: float) -> void:
 	if distance < 120.0:
 		next_station = "Rampur"
 		remain = 120.0 - distance
-	info_label.text = "Throttle %d/8%s   Next: %s  %d m" % [
-		throttle, "   BRAKE" if braking else "", next_station, int(max(remain, 0.0))]
+	info_label.text = "%d FPS   Throttle %d/8%s   Next: %s  %d m" % [
+		Engine.get_frames_per_second(), throttle, "   BRAKE" if braking else "", next_station, int(max(remain, 0.0))]
 
 func _update_camera(_delta: float) -> void:
 	var tz := -distance
@@ -270,7 +270,7 @@ func _build_train() -> Node3D:
 	var lamp := OmniLight3D.new()
 	lamp.position = Vector3(0, 2.4, -9.4)
 	lamp.light_energy = 0.7
-	lamp.omni_range = 26.0
+	lamp.omni_range = 14.0
 	loco.add_child(lamp)
 	_box(loco, Vector3(0.5, 0.35, 0.1), Vector3(0, 2.4, -9.08), Color(1.0, 0.95, 0.75))
 	# Pantograph
