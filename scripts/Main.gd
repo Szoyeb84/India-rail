@@ -28,7 +28,8 @@ func _ready() -> void:
 	train = _build_train()
 	add_child(train)
 	camera = Camera3D.new()
-	camera.fov = 65.0
+	camera.fov = 62.0
+	camera.far = 900.0
 	add_child(camera)
 	_build_hud()
 	_build_horn()
@@ -64,8 +65,8 @@ func _update_camera(_delta: float) -> void:
 	var tz := -distance
 	match camera_mode:
 		0: # chase, behind and above the train
-			camera.position = Vector3(7.0, 5.0, tz + 26.0)
-			camera.look_at(Vector3(0, 2.0, tz - 30.0), Vector3.UP)
+			camera.position = Vector3(11.0, 7.5, tz + 38.0)
+			camera.look_at(Vector3(0, 2.0, tz - 18.0), Vector3.UP)
 		1: # cab view
 			camera.position = Vector3(0.7, 3.1, tz - 8.6)
 			camera.look_at(Vector3(0.4, 2.2, tz - 80.0), Vector3.UP)
@@ -110,12 +111,14 @@ func _build_light_and_sky() -> void:
 	sun.rotation_degrees = Vector3(-52.0, -35.0, 0.0)
 	sun.light_energy = 1.25
 	sun.shadow_enabled = true
+	sun.directional_shadow_max_distance = 220.0
 	add_child(sun)
 	var env := WorldEnvironment.new()
 	var e := Environment.new()
 	var sky := Sky.new()
 	var sky_mat := ProceduralSkyMaterial.new()
-	sky_mat.sky_top_color = Color(0.25, 0.5, 0.9)
+	sky_mat.sky_top_color = Color(0.12, 0.38, 0.85)
+	sky_mat.sky_energy_multiplier = 0.85
 	sky_mat.sky_horizon_color = Color(0.75, 0.85, 0.95)
 	sky_mat.ground_bottom_color = Color(0.35, 0.45, 0.3)
 	sky_mat.ground_horizon_color = Color(0.75, 0.85, 0.95)
@@ -123,7 +126,7 @@ func _build_light_and_sky() -> void:
 	e.sky = sky
 	e.background_mode = Environment.BG_SKY
 	e.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	e.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	e.tonemap_mode = Environment.TONE_MAPPER_LINEAR
 	e.fog_enabled = true
 	e.fog_light_color = Color(0.75, 0.85, 0.95)
 	e.fog_density = 0.0006
@@ -138,7 +141,7 @@ func _build_ground() -> void:
 	rng.seed = 42
 	var field_colors := [Color(0.45, 0.65, 0.28), Color(0.6, 0.72, 0.3),
 			Color(0.75, 0.68, 0.35), Color(0.35, 0.6, 0.3)]
-	for i in range(90):
+	for i in range(40):
 		var side := 1.0 if i % 2 == 0 else -1.0
 		var x := side * rng.randf_range(25.0, 160.0)
 		var z := -rng.randf_range(0.0, TRACK_LENGTH)
@@ -174,14 +177,14 @@ func _build_track() -> void:
 	while z > -TRACK_LENGTH:
 		_cylinder(self, 0.09, 6.4, Vector3(3.4, 3.2, z), Color(0.35, 0.37, 0.4))
 		_box(self, Vector3(3.6, 0.09, 0.09), Vector3(1.7, 6.1, z), Color(0.35, 0.37, 0.4))
-		z -= 55.0
+		z -= 90.0
 	_box(self, Vector3(0.03, 0.03, TRACK_LENGTH), Vector3(0, 5.75, -TRACK_LENGTH / 2.0),
 			Color(0.15, 0.15, 0.15))
 
 func _build_scenery() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
-	for i in range(240):
+	for i in range(110):
 		var side := 1.0 if rng.randf() > 0.5 else -1.0
 		var x := side * rng.randf_range(9.0, 90.0)
 		var z := -rng.randf_range(0.0, TRACK_LENGTH)
@@ -196,7 +199,7 @@ func _build_scenery() -> void:
 		crown.position = Vector3(x, h, z)
 		add_child(crown)
 	# Village houses
-	for i in range(46):
+	for i in range(22):
 		var side := 1.0 if rng.randf() > 0.5 else -1.0
 		var x := side * rng.randf_range(22.0, 70.0)
 		var z := -rng.randf_range(0.0, TRACK_LENGTH)
@@ -305,10 +308,13 @@ func _build_hud() -> void:
 	add_child(layer)
 	speed_label = Label.new()
 	speed_label.add_theme_font_size_override("font_size", 54)
+	speed_label.add_theme_color_override("font_color", Color(0.05,0.1,0.2))
+	speed_label.add_theme_color_override("font_shadow_color", Color(1,1,1,0.7))
 	speed_label.position = Vector2(28, 18)
 	layer.add_child(speed_label)
 	info_label = Label.new()
 	info_label.add_theme_font_size_override("font_size", 26)
+	info_label.add_theme_color_override("font_color", Color(0.05,0.1,0.2))
 	info_label.position = Vector2(30, 88)
 	layer.add_child(info_label)
 	var title := Label.new()

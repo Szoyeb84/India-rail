@@ -20,6 +20,9 @@ window/handheld/orientation="landscape"
 
 [rendering]
 
+lights_and_shadows/directional_shadow/size=1024
+scaling_3d/scale=0.85
+
 renderer/rendering_method="mobile"
 textures/vram_compression/import_etc2_astc=true
 environment/defaults/default_clear_color=Color(0.55, 0.75, 0.95, 1)
